@@ -1,0 +1,35 @@
+ed25519 precompile only: legacy 314 B, ok=true, tx 0 CU, program - CU
+ed25519 precompile + introspection (v3): legacy 447 B, ok=true, tx 845 CU, program 845 CU
+ed25519 precompile + introspection (v3), phases: legacy 447 B, ok=true, tx 1475 CU, program 1475 CU
+ed25519 precompile + introspection (v2): legacy 447 B, ok=true, tx 883 CU, program 883 CU
+ed25519 precompile + introspection (v2), phases: legacy 447 B, ok=true, tx 1516 CU, program 1516 CU
+ed25519 precompile, 1 signatures in one instruction: legacy 314 B, ok=true, tx 0 CU, program - CU
+ed25519 precompile, 7 signatures in one instruction: legacy 1166 B, ok=true, tx 0 CU, program - CU
+ed25519 precompile, 8 signatures in one instruction: refused by the RPC: sendTransaction: {"code":-32602,"message":"base64 encoded solana_transaction::versioned::VersionedTransaction too large: 1744 bytes (max: encoded/raw 1644/1232)"}
+falcon512 inline, classic: refused by the RPC: sendTransaction: {"code":-32602,"message":"base64 encoded solana_transaction::versioned::VersionedTransaction too large: 2408 bytes (max: encoded/raw 1644/1232)"}
+falcon512 inline, v1: v1 1778 B, ok=true, tx 635684 CU, program 635684 CU
+falcon512 inline, v1, phases: v1 1778 B, ok=true, tx 636302 CU, program 636302 CU
+falcon512 inline, v1, tampered signature: v1 1778 B, ok=false, tx 635683 CU, program 635683 CU ({"InstructionError":[0,{"Custom":4}]})
+falcon512 staged: create buffer: legacy 319 B, ok=true, tx 150 CU, program - CU
+falcon512 staged: write 1: legacy 1232 B, ok=true, tx 837 CU, program 837 CU
+falcon512 staged: write 2: legacy 781 B, ok=true, tx 777 CU, program 777 CU
+falcon512 staged: verify: legacy 247 B, ok=true, tx 636195 CU, program 636045 CU
+mldsa44 inline, v1, phases: v1 3951 B, ok=false, tx 1400000 CU, program 1399944 CU ({"InstructionError":[0,"ProgramFailedToComplete"]})
+mldsa44 inline, v1: v1 3951 B, ok=false, tx 1400000 CU, program 1399944 CU ({"InstructionError":[0,"ProgramFailedToComplete"]})
+mldsa44 probe: ExpandA (16 polynomials), phases per row: legacy 242 B, ok=true, tx 1216327 CU, program 1216177 CU
+mldsa44 probe: tr = SHAKE256(pk), phases: v1 1495 B, ok=true, tx 128562 CU, program 128562 CU
+wots inline, v1, message (525 steps) (v3): v1 2811 B, ok=true, tx 90432 CU, program 90432 CU
+wots inline, v1, best (45 steps) (v3): v1 2811 B, ok=true, tx 15479 CU, program 15479 CU
+wots inline, v1, worst (990 steps) (v3): v1 2811 B, ok=true, tx 162970 CU, program 162970 CU
+wots inline, classic (v3): refused by the RPC: sendTransaction: {"code":-32602,"message":"base64 encoded solana_transaction::versioned::VersionedTransaction too large: 3732 bytes (max: encoded/raw 1644/1232)"}
+wots inline, v1, message, phases (v3): v1 2811 B, ok=true, tx 91047 CU, program 91047 CU
+wots inline, v1, tampered signature (v3): v1 2811 B, ok=false, tx 90445 CU, program 90445 CU ({"InstructionError":[0,{"Custom":4}]})
+wots (v3) staged: create buffer: legacy 319 B, ok=true, tx 150 CU, program - CU
+wots (v3) staged: write 1: legacy 1232 B, ok=true, tx 804 CU, program 804 CU
+wots (v3) staged: write 2: legacy 1232 B, ok=true, tx 745 CU, program 745 CU
+wots (v3) staged: write 3: legacy 791 B, ok=true, tx 745 CU, program 745 CU
+wots (v3) staged: verify: legacy 207 B, ok=true, tx 90775 CU, program 90775 CU
+wots inline, v1, message (525 steps) (v2): v1 2811 B, ok=true, tx 90542 CU, program 90542 CU
+wots inline, v1, best (45 steps) (v2): v1 2811 B, ok=true, tx 15589 CU, program 15589 CU
+wots inline, v1, worst (990 steps) (v2): v1 2811 B, ok=true, tx 163080 CU, program 163080 CU
+wrote runs/2026-12-08/raw.json

@@ -1,0 +1,384 @@
+{
+  "rpc": "local solana-test-validator",
+  "version": {
+    "feature-set": 2681577653,
+    "solana-core": "4.4.2"
+  },
+  "programs": {
+    "ed25519_introspect_v3": "8Qe2pChbj3ZE3XmdDSEMM9yQq6cX56E2CRivrUKmN189",
+    "ed25519_introspect_v2": "7daxKsa6H7XU2yu4c9VhzaXjvvCuwamgdjftpH3XHcbZ",
+    "wots_verify_v3": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+    "wots_verify_v2": "R7Kh1w1xStmPB6MEMSgG3s5Y5yB19UmLinZg2Ww1N6J",
+    "falcon512_verify_v2": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+    "mldsa44_verify_v2": "6HhbYvaEDrqQ3cXnzGqFY5zaqZ6d1jPQNf2iCJaCMZMy"
+  },
+  "rows": [
+    {
+      "case": "ed25519 precompile only",
+      "format": "legacy",
+      "bytes": 314,
+      "ok": true,
+      "signature": "4EYU8EgQx7xiUBtNAdCF884UnKuwGy9pB6VLtpeUw1iU8MmjWm33svAeL54wnCoAwDHumDhrGMFQF5UJSSH3p2MW",
+      "txCu": 0
+    },
+    {
+      "case": "ed25519 precompile + introspection (v3)",
+      "program": "8Qe2pChbj3ZE3XmdDSEMM9yQq6cX56E2CRivrUKmN189",
+      "format": "legacy",
+      "bytes": 447,
+      "ok": true,
+      "signature": "63Jo191sLsiea2a693GAX1wXFsSAukM2zNihZ4f2Tx5zpZfwUjPmWY63SzFmSRu3Nh5heVtSHauYVRkzihAygiRW",
+      "txCu": 845,
+      "programCu": 845
+    },
+    {
+      "case": "ed25519 precompile + introspection (v3), phases",
+      "program": "8Qe2pChbj3ZE3XmdDSEMM9yQq6cX56E2CRivrUKmN189",
+      "format": "legacy",
+      "bytes": 447,
+      "ok": true,
+      "signature": "BFz6a4EMmMhW722zrZkbCi79ymJGBY4DEGdsjHmXvBTET4g2MjNMNY2V5XGsjUivd1H9cn3LZuxYaiBwfcegc6y",
+      "txCu": 1475,
+      "programCu": 1475,
+      "remaining": [
+        202461,
+        201866,
+        201579
+      ]
+    },
+    {
+      "case": "ed25519 precompile + introspection (v2)",
+      "program": "7daxKsa6H7XU2yu4c9VhzaXjvvCuwamgdjftpH3XHcbZ",
+      "format": "legacy",
+      "bytes": 447,
+      "ok": true,
+      "signature": "pL7aqVSCzk1Zj93EKrKhE1GbikXFU6WeaWSwvjoeqKWAX5N5ouJM5hC6TyroJyBQuKoCtoyvhDrnMFwSdp6VZJa",
+      "txCu": 883,
+      "programCu": 883
+    },
+    {
+      "case": "ed25519 precompile + introspection (v2), phases",
+      "program": "7daxKsa6H7XU2yu4c9VhzaXjvvCuwamgdjftpH3XHcbZ",
+      "format": "legacy",
+      "bytes": 447,
+      "ok": true,
+      "signature": "jCtKxrXbeFeeZK6gDWJ3q6XqrHxqnZBDSbosfnmVfTUNVsNtECVk88y1dYtFFRz83q7AHPXuW7hQ9VfDPttXrqC",
+      "txCu": 1516,
+      "programCu": 1516,
+      "remaining": [
+        202437,
+        201827,
+        201537
+      ]
+    },
+    {
+      "case": "ed25519 precompile, 1 signatures in one instruction",
+      "format": "legacy",
+      "bytes": 314,
+      "ok": true,
+      "signature": "qrToxfD65czVCSH23X7rdjsw4hAMUekvF8ctnUt3qprtCCbkAPpTMQveH3gtTqR1xLHtCY7TsudmFnShWXvE4nF",
+      "txCu": 0
+    },
+    {
+      "case": "ed25519 precompile, 7 signatures in one instruction",
+      "format": "legacy",
+      "bytes": 1166,
+      "ok": true,
+      "signature": "WDKLBjUiTpZR9w2W16eDAirf9a4EiBjUGCcFGDNYw7ruSMHbRJtjLxmYZoKi482DVVNhi6gotC4BeeDGr6zGgtz",
+      "txCu": 0
+    },
+    {
+      "case": "ed25519 precompile, 8 signatures in one instruction",
+      "format": "legacy",
+      "bytes": 1308,
+      "ok": false,
+      "error": "refused by the RPC: sendTransaction: {\"code\":-32602,\"message\":\"base64 encoded solana_transaction::versioned::VersionedTransaction too large: 1744 bytes (max: encoded/raw 1644/1232)\"}"
+    },
+    {
+      "case": "falcon512 inline, classic",
+      "program": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+      "format": "legacy",
+      "bytes": 1806,
+      "ok": false,
+      "note": "expected to be refused: above 1,232 bytes",
+      "error": "refused by the RPC: sendTransaction: {\"code\":-32602,\"message\":\"base64 encoded solana_transaction::versioned::VersionedTransaction too large: 2408 bytes (max: encoded/raw 1644/1232)\"}"
+    },
+    {
+      "case": "falcon512 inline, v1",
+      "program": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+      "format": "v1",
+      "bytes": 1778,
+      "ok": true,
+      "signature": "2V96xrTup8LxqUMbMb8c7MmE6h6tYaz9B66Kq2HfZu22eYzQoBVwy8puJF7Sis4qrEokaWDw3XAMLFwu2zujLELJ",
+      "txCu": 635684,
+      "programCu": 635684
+    },
+    {
+      "case": "falcon512 inline, v1, phases",
+      "program": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+      "format": "v1",
+      "bytes": 1778,
+      "ok": true,
+      "signature": "woMUoxPPWUsDRrVJF2WU2rRySF3YYUfMU9eCSVeG6pCDUzGB55xsvHxj788MFeGQtyHp66U3YU85sHoU7jkrcVm",
+      "txCu": 636302,
+      "programCu": 636302,
+      "remaining": [
+        1399721,
+        1288006,
+        763712
+      ]
+    },
+    {
+      "case": "falcon512 inline, v1, tampered signature",
+      "program": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+      "format": "v1",
+      "bytes": 1778,
+      "ok": false,
+      "note": "expected to fail",
+      "signature": "2XaetRzVyGsZyyc6m4GdNyQrprNUJNcyDNjbUBa2aA1NKjuDi3upBgSgyDiqYKWxnyZXts4grT4hJshHEUcKHfXc",
+      "error": "{\"InstructionError\":[0,{\"Custom\":4}]}",
+      "txCu": 635683,
+      "programCu": 635683
+    },
+    {
+      "case": "falcon512 staged: create buffer",
+      "format": "legacy",
+      "bytes": 319,
+      "ok": true,
+      "signature": "52SisDRsneMgBZ1RBAvfXFqBE9CFez6MTB7dDcZZxJYEC45pSCFaJJnEUKJuKMYnfmC8TZWfM4qJoVuNSWkcZ16Q",
+      "txCu": 150
+    },
+    {
+      "case": "falcon512 staged: write 1",
+      "program": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+      "format": "legacy",
+      "bytes": 1232,
+      "ok": true,
+      "signature": "5VEcD93LZyk4VAkfDtoaWkQXuJLhnd753azaqi9jCrbSahxD5TnMmMCHNeTgwXeb8W4gZanTW6hrBUwZFwb7oQa8",
+      "txCu": 837,
+      "programCu": 837
+    },
+    {
+      "case": "falcon512 staged: write 2",
+      "program": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+      "format": "legacy",
+      "bytes": 781,
+      "ok": true,
+      "signature": "2WLV21pMd8NswgeYvuU8Rzc1P42PHMQVm7p1oDtRxu3ybEmuu8LKGvQAngFNv84xmXVz6P76UASNq5zp9ytc9Tzi",
+      "txCu": 777,
+      "programCu": 777
+    },
+    {
+      "case": "falcon512 staged: verify",
+      "program": "4LA5P9SnRgR17LZsPwSujqEtiysBdgAPzBH5Ly2LBG7U",
+      "format": "legacy",
+      "bytes": 247,
+      "ok": true,
+      "signature": "9hVX6MAWVYy5fLyuTBBEiPvuta2nD6Y6kqkNoHdw2LmN8wt3FbABjVFDWaEnCjTXsg8gAs1QDJ2QtDnVVApnNsg",
+      "txCu": 636195,
+      "programCu": 636045
+    },
+    {
+      "case": "mldsa44 inline, v1, phases",
+      "program": "6HhbYvaEDrqQ3cXnzGqFY5zaqZ6d1jPQNf2iCJaCMZMy",
+      "format": "v1",
+      "bytes": 3951,
+      "ok": false,
+      "note": "expected to run out of compute",
+      "signature": "pGSaoWv9JTEZzttjmyoGHn5cs3sRfP1uiRDyVLT2mqGwNfT8G4UnTYL3eWAk4KFAL5CDKkyTM8s1Whhnni9iDJw",
+      "error": "{\"InstructionError\":[0,\"ProgramFailedToComplete\"]}",
+      "txCu": 1400000,
+      "programCu": 1399944,
+      "remaining": [
+        1399666
+      ]
+    },
+    {
+      "case": "mldsa44 inline, v1",
+      "program": "6HhbYvaEDrqQ3cXnzGqFY5zaqZ6d1jPQNf2iCJaCMZMy",
+      "format": "v1",
+      "bytes": 3951,
+      "ok": false,
+      "note": "expected to run out of compute",
+      "signature": "4cicn8wHcfrEu4uCVsoLGwrE5vhNXiaADfuXahVwFLKdhDKaUV4K2ecrJvbH4UBnPLqi3957ucXfc4WQdawaprpJ",
+      "error": "{\"InstructionError\":[0,\"ProgramFailedToComplete\"]}",
+      "txCu": 1400000,
+      "programCu": 1399944
+    },
+    {
+      "case": "mldsa44 probe: ExpandA (16 polynomials), phases per row",
+      "program": "6HhbYvaEDrqQ3cXnzGqFY5zaqZ6d1jPQNf2iCJaCMZMy",
+      "format": "legacy",
+      "bytes": 242,
+      "ok": true,
+      "signature": "2AfwiQpbKLmEeVpQ8hbeWj8GQk4QdZhHNb7XdGDzxZNvmy59zBXseHwFuVku62TmvCGVSFfRHvcAo2UamHfsC3hX",
+      "txCu": 1216327,
+      "programCu": 1216177,
+      "remaining": [
+        1399570,
+        1095607,
+        791670,
+        487733,
+        183796
+      ]
+    },
+    {
+      "case": "mldsa44 probe: tr = SHAKE256(pk), phases",
+      "program": "6HhbYvaEDrqQ3cXnzGqFY5zaqZ6d1jPQNf2iCJaCMZMy",
+      "format": "v1",
+      "bytes": 1495,
+      "ok": true,
+      "signature": "gaH9TBxy214roiPhxz7Rf98VJVnjgEdaJgW3s4THHGAahW1avo5EhH97LiR1sDBUJgfo99bj6bs3JTud6mnD5Y5",
+      "txCu": 128562,
+      "programCu": 128562,
+      "remaining": [
+        1399720,
+        1271722
+      ]
+    },
+    {
+      "case": "wots inline, v1, message (525 steps) (v3)",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": true,
+      "signature": "58x6KxbGLaePFXcRtcEX3i1gF2wUKZZ44p5SxoktqS6N6M2Pca8eAmHWWSVDkm7i2TBGtxaRwmo3aEDQK2nHRRxD",
+      "txCu": 90432,
+      "programCu": 90432
+    },
+    {
+      "case": "wots inline, v1, best (45 steps) (v3)",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": true,
+      "signature": "BNbz3CX1owfeCotDGRjWxATXTC8iRM9P6ALmugajMTYHTfNwtZ5TwEaqP2jzgS3KaZfSroRroje2VyCGnd83goW",
+      "txCu": 15479,
+      "programCu": 15479
+    },
+    {
+      "case": "wots inline, v1, worst (990 steps) (v3)",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": true,
+      "signature": "3Bx6zfmvR3ytoKJWc2XfqXJMbZEgrow8habafDEoMFB8tiGNBAEPUKmLaeFc1Q5fXizPVVYep6QGdiJP24fgTAQF",
+      "txCu": 162970,
+      "programCu": 162970
+    },
+    {
+      "case": "wots inline, classic (v3)",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "legacy",
+      "bytes": 2799,
+      "ok": false,
+      "note": "expected to be refused: above 1,232 bytes",
+      "error": "refused by the RPC: sendTransaction: {\"code\":-32602,\"message\":\"base64 encoded solana_transaction::versioned::VersionedTransaction too large: 3732 bytes (max: encoded/raw 1644/1232)\"}"
+    },
+    {
+      "case": "wots inline, v1, message, phases (v3)",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": true,
+      "signature": "35mpxAJCjYcEbQwY8B4MSPKVZfaLBaNi2V1HBpM16xPVaT5EvqLkTfxwKkgW3BuvE2tZF4jM9iarpXDv3ZKuNEo8",
+      "txCu": 91047,
+      "programCu": 91047,
+      "remaining": [
+        1399727,
+        1311748,
+        1308977
+      ]
+    },
+    {
+      "case": "wots inline, v1, tampered signature (v3)",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": false,
+      "note": "expected to fail",
+      "signature": "nGngT9m7Lwwg6JyybMQeD9hmXriHuV9pkjJiihdxvzSeQS2fnsfBA1FJbixSwxrpnrm1KoxJMascH3Sw8p2QAuz",
+      "error": "{\"InstructionError\":[0,{\"Custom\":4}]}",
+      "txCu": 90445,
+      "programCu": 90445
+    },
+    {
+      "case": "wots (v3) staged: create buffer",
+      "format": "legacy",
+      "bytes": 319,
+      "ok": true,
+      "signature": "3VAUayGXQi5ysvtWBH4KZWRb4NomWJ79Um9FH9sfArokmNgtmFQGw5yWmgoxsrhNm5H4BP3wNjwz9NJaGhUfNj5j",
+      "txCu": 150
+    },
+    {
+      "case": "wots (v3) staged: write 1",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "legacy",
+      "bytes": 1232,
+      "ok": true,
+      "signature": "mKgAaHHd859cVvpgM4C57B1MnRtMhhkQcEaiUg2w31Msw7bQZucdPjmKibEFqpB7C8NE5KrnUVbat3mKNUs1c4h",
+      "txCu": 804,
+      "programCu": 804
+    },
+    {
+      "case": "wots (v3) staged: write 2",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "legacy",
+      "bytes": 1232,
+      "ok": true,
+      "signature": "2gV7N1tHoXscBJyXrLrh9WpfPXqKDiBNw1pJAJiWdodRpgJaoE1SA4SNkbiXhxCshBSMB7ga4Lgm4yH4PbDNyHtg",
+      "txCu": 745,
+      "programCu": 745
+    },
+    {
+      "case": "wots (v3) staged: write 3",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "legacy",
+      "bytes": 791,
+      "ok": true,
+      "signature": "Ja9pBaGM12sWq3vD25jTvLQGpsMWCTag2cDUDgrUNdkEYcHv23vp1s5kzZLYdRNdzB2Nc9Ka4AUF3uUVLshRiqV",
+      "txCu": 745,
+      "programCu": 745
+    },
+    {
+      "case": "wots (v3) staged: verify",
+      "program": "HCfLjRmAWzhmjkScfvDMK6ZxzAudSseTojFHmP7g2Qa5",
+      "format": "legacy",
+      "bytes": 207,
+      "ok": true,
+      "signature": "3k3jFrLsbMoUpsET3xWkjhKaJBYrFDBjZFkaTzZrWrvQtzHLQC6eohFK1iktv9BLGSHcw3M12FuXFirojPKLStux",
+      "txCu": 90775,
+      "programCu": 90775
+    },
+    {
+      "case": "wots inline, v1, message (525 steps) (v2)",
+      "program": "R7Kh1w1xStmPB6MEMSgG3s5Y5yB19UmLinZg2Ww1N6J",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": true,
+      "signature": "2kpapBz6okk5mc6wSheTcWZ3JRqXRDj6btSXdbRuGVWRwBHkVnh82g8LzHjZzTqDLEwVPLyBjHEo7CrhgTos4ph2",
+      "txCu": 90542,
+      "programCu": 90542
+    },
+    {
+      "case": "wots inline, v1, best (45 steps) (v2)",
+      "program": "R7Kh1w1xStmPB6MEMSgG3s5Y5yB19UmLinZg2Ww1N6J",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": true,
+      "signature": "xugMftTVUc6iQ3dh9bWDuTGUEbV9sFuWPLLN9Ts4DQTPz5WcrVZHp3XjVTBEsJUjrqqk3U7uk2N7dYWy79TsHfx",
+      "txCu": 15589,
+      "programCu": 15589
+    },
+    {
+      "case": "wots inline, v1, worst (990 steps) (v2)",
+      "program": "R7Kh1w1xStmPB6MEMSgG3s5Y5yB19UmLinZg2Ww1N6J",
+      "format": "v1",
+      "bytes": 2811,
+      "ok": true,
+      "signature": "2RS6VEXJPBcVVKEWvSEbd8B7XhtfEBzJiQtupJiuBPQ6U3qWqGhpVzaF6uy9AsmGYz1CbpSACasC7NsgcjKHxRND",
+      "txCu": 163080,
+      "programCu": 163080
+    }
+  ]
+}
