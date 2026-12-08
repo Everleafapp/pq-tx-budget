@@ -1,0 +1,24 @@
+[package]
+name = "mldsa44-verify"
+description = "pq-tx-budget lab: ML-DSA-44 (FIPS 204, RustCrypto ml-dsa) verification inside a Solana program"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program.workspace = true
+lab-entry.workspace = true
+ml-dsa.workspace = true
+sha3 = { version = "=0.10.8", default-features = false }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }

@@ -1,0 +1,23 @@
+[package]
+name = "falcon512-verify"
+description = "pq-tx-budget lab: Falcon-512 (FN-DSA-512, fn-dsa-vrfy) verification inside a Solana program"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program.workspace = true
+lab-entry.workspace = true
+fn-dsa-vrfy.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }

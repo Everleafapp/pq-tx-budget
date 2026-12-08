@@ -1,0 +1,23 @@
+[package]
+name = "wots-verify"
+description = "pq-tx-budget lab: Leaf WOTS+ (keccak256, w = 16, height-12 tree) verification inside a Solana program"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program.workspace = true
+lab-entry.workspace = true
+leaf-wots.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }

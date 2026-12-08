@@ -1,0 +1,15 @@
+[package]
+name = "lab-entry"
+description = "Shared entry for the pq-tx-budget verifier programs: inline or staged payloads, a write-buffer instruction and compute-unit markers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+solana-program.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

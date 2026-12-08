@@ -1,0 +1,37 @@
+[workspace]
+members = [
+  "crates/lab-entry",
+  "programs/ed25519-introspect",
+  "programs/falcon512-verify",
+  "programs/mldsa44-verify",
+  "programs/wots-verify",
+  "tools/lab",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/Everleafapp/pq-tx-budget"
+
+[workspace.dependencies]
+solana-program = "=4.0.0"
+lab-entry = { path = "crates/lab-entry" }
+fn-dsa-vrfy = "=0.4.0"
+ml-dsa = { version = "=0.1.2", default-features = false }
+# The Leaf WOTS+ verifier, from Everleafapp/leaf-vault-solana at tag leaf-wots-v0.1.0.
+leaf-wots = { git = "https://github.com/Everleafapp/leaf-vault-solana", tag = "leaf-wots-v0.1.0" }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+# The WOTS+ test tree is 4,096 leaves (about 4.1 million keccak calls): keep hashing optimised in dev builds.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
