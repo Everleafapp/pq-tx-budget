@@ -1,0 +1,63 @@
+{
+  "name": "@everleaf/pq-tx-budget",
+  "version": "0.1.0",
+  "description": "How many bytes and compute units Ed25519, Falcon-512, ML-DSA-44 and WOTS+ signatures take inside Solana transactions: an exact size model and measured results from verifier programs on a local validator.",
+  "keywords": [
+    "solana",
+    "post-quantum",
+    "falcon",
+    "ml-dsa",
+    "wots",
+    "ed25519",
+    "compute-units",
+    "transaction-size",
+    "everleaf"
+  ],
+  "homepage": "https://github.com/Everleafapp/pq-tx-budget#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Everleafapp/pq-tx-budget.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Everleafapp/pq-tx-budget/issues"
+  },
+  "license": "MIT",
+  "author": "Leaf <leaf@everleaf-app.xyz>",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "results/results.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test build/test/*.test.js",
+    "measure": "tsc -p tsconfig.test.json && node build/scripts/measure.js",
+    "results": "tsc -p tsconfig.test.json && node build/scripts/results.js",
+    "clean": "rm -rf dist build",
+    "prepare": "npm run build",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@solana/web3.js": "1.98.4",
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}
